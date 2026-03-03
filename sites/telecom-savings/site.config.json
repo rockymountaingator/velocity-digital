@@ -1,0 +1,32 @@
+{
+  "name": "Telecom Savings Calculator",
+  "domain": "telecomsavingscalc.com",
+  "tagline": "Compare business phone and internet costs and save money",
+  "brandColor": "#2563eb",
+  "calculators": [
+    {
+      "id": "phone-cost",
+      "name": "Business Phone Cost Comparison",
+      "path": "/phone-cost",
+      "description": "Compare VoIP vs traditional business phone costs"
+    },
+    {
+      "id": "bandwidth",
+      "name": "Internet Bandwidth Calculator",
+      "path": "/bandwidth",
+      "description": "Calculate the internet bandwidth your business needs"
+    },
+    {
+      "id": "ucaas-roi",
+      "name": "UCaaS ROI Calculator",
+      "path": "/ucaas-roi",
+      "description": "Calculate the return on investment for unified communications"
+    }
+  ],
+  "navigation": [
+    { "label": "Home", "path": "/" },
+    { "label": "Phone Cost", "path": "/phone-cost" },
+    { "label": "Bandwidth", "path": "/bandwidth" },
+    { "label": "UCaaS ROI", "path": "/ucaas-roi" }
+  ]
+}

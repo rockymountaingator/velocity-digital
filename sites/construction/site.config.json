@@ -1,0 +1,32 @@
+{
+  "name": "Construction Calculator",
+  "domain": "constructioncalculator.net",
+  "tagline": "Free construction calculators for contractors and DIYers",
+  "brandColor": "#ea580c",
+  "calculators": [
+    {
+      "id": "concrete",
+      "name": "Concrete Volume Calculator",
+      "path": "/concrete",
+      "description": "Calculate concrete needed for slabs, footings, and columns"
+    },
+    {
+      "id": "roofing",
+      "name": "Roofing Material Calculator",
+      "path": "/roofing",
+      "description": "Estimate roofing materials including shingles and underlayment"
+    },
+    {
+      "id": "paint",
+      "name": "Paint Coverage Calculator",
+      "path": "/paint",
+      "description": "Calculate paint needed for walls, ceilings, and trim"
+    }
+  ],
+  "navigation": [
+    { "label": "Home", "path": "/" },
+    { "label": "Concrete", "path": "/concrete" },
+    { "label": "Roofing", "path": "/roofing" },
+    { "label": "Paint", "path": "/paint" }
+  ]
+}
