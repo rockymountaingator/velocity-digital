@@ -1,0 +1,22 @@
+{
+  "name": "velocity-digital",
+  "version": "1.0.0",
+  "description": "Velocity Digital - Utility website portfolio",
+  "private": true,
+  "workspaces": [
+    "sites/*"
+  ],
+  "scripts": {
+    "dev:freelance": "npm run dev --workspace=sites/freelance-tax",
+    "build:freelance": "npm run build --workspace=sites/freelance-tax",
+    "dev:telecom": "npm run dev --workspace=sites/telecom-savings",
+    "build:telecom": "npm run build --workspace=sites/telecom-savings",
+    "dev:construction": "npm run dev --workspace=sites/construction",
+    "build:construction": "npm run build --workspace=sites/construction"
+  },
+  "devDependencies": {
+    "next": "^14.1.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  }
+}
