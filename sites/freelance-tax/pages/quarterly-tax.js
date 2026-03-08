@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Layout from '../components/Layout';
 import Calculator from '../components/Calculator';
+import AdSlot from '../components/AdSense';
 import Link from 'next/link';
 
 export default function QuarterlyTaxCalculator() {
@@ -191,11 +192,11 @@ export default function QuarterlyTaxCalculator() {
       </div>
 
       <div className="result-tips">
-        <h4>💡 Tips</h4>
+        <h4>💡 Before You Pay</h4>
         <ul>
-          <li>Pay via <a href="https://www.irs.gov/payments" target="_blank" rel="noopener noreferrer">IRS Direct Pay</a> - it's free and instant</li>
-          <li>You can deduct 50% of self-employment tax (${result.seDeduction.toFixed(2)})</li>
-          <li>Safe harbor: pay 100% of last year's tax to avoid penalties</li>
+          <li><strong>Use IRS Direct Pay:</strong> Free, instant, and you get a confirmation. <a href="https://www.irs.gov/payments" target="_blank" rel="noopener noreferrer">irs.gov/payments</a></li>
+          <li><strong>Safe harbor rule:</strong> If you paid at least 100% of last year's tax (110% if you made over $150k), you won't owe penalties even if you underpay this year.</li>
+          <li><strong>You get a deduction:</strong> Half of your self-employment tax (${result.seDeduction.toFixed(0)}) is deductible from your income.</li>
         </ul>
       </div>
     </div>
@@ -223,45 +224,51 @@ export default function QuarterlyTaxCalculator() {
 
       <Calculator
         title="Quarterly Tax Estimator"
-        description="Calculate your estimated quarterly tax payments to avoid underpayment penalties."
+        description="Stop guessing what you owe. Get your quarterly payment amount in 30 seconds."
         fields={fields}
         calculate={calculate}
         formatResult={formatResult}
         schemaData={schemaData}
       />
 
+      {/* Ad after calculator, before content */}
+      <AdSlot position="in-content" />
+
       <section className="content-section">
-        <h2>How Quarterly Taxes Work</h2>
+        <h2>Quarterly Taxes, Explained Simply</h2>
         <p>
-          As a freelancer or self-employed individual, you don't have an employer withholding taxes from your paycheck. 
-          The IRS requires you to pay estimated taxes quarterly if you expect to owe $1,000 or more when you file.
+          When you're self-employed, the IRS doesn't wait until April. They want payments four times a year. 
+          Miss a deadline and you'll owe penalties—even if you pay everything you owe by Tax Day.
         </p>
 
-        <h3>2024 Quarterly Tax Due Dates</h3>
+        <h3>2024 Quarterly Tax Deadlines</h3>
         <table>
           <thead>
             <tr>
               <th>Quarter</th>
-              <th>Period</th>
+              <th>Period Covered</th>
               <th>Due Date</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>Q1</td><td>Jan 1 - Mar 31</td><td>April 15</td></tr>
-            <tr><td>Q2</td><td>Apr 1 - May 31</td><td>June 15</td></tr>
-            <tr><td>Q3</td><td>Jun 1 - Aug 31</td><td>September 15</td></tr>
-            <tr><td>Q4</td><td>Sep 1 - Dec 31</td><td>January 15*</td></tr>
+            <tr><td>Q1</td><td>Jan 1 – Mar 31</td><td>April 15</td></tr>
+            <tr><td>Q2</td><td>Apr 1 – May 31</td><td>June 15</td></tr>
+            <tr><td>Q3</td><td>Jun 1 – Aug 31</td><td>September 15</td></tr>
+            <tr><td>Q4</td><td>Sep 1 – Dec 31</td><td>January 15*</td></tr>
           </tbody>
         </table>
-        <p className="note">* January 15 of the following year</p>
+        <p className="note">* That's January 15 of the <em>following</em> year. So your Q4 2024 payment is due January 15, 2025.</p>
 
-        <h3>How to Pay</h3>
+        <h3>How to Actually Pay</h3>
         <ul>
-          <li><strong>IRS Direct Pay:</strong> Free, instant bank transfer at irs.gov/payments</li>
-          <li><strong>EFTPS:</strong> Federal tax payment system (requires enrollment)</li>
-          <li><strong>Mail:</strong> Form 1040-ES with check (slowest option)</li>
+          <li><strong>IRS Direct Pay (recommended):</strong> Free bank transfer at irs.gov/payments. You get instant confirmation.</li>
+          <li><strong>EFTPS:</strong> The government's payment system. Requires enrollment 5-7 days ahead.</li>
+          <li><strong>Check by mail:</strong> Form 1040-ES. Slowest option. Don't cut it close.</li>
         </ul>
       </section>
+
+      {/* Ad at bottom, before footer */}
+      <AdSlot position="below-content" />
 
       <style jsx>{`
         .breadcrumb {

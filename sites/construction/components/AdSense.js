@@ -1,63 +1,108 @@
 import { useEffect } from 'react';
 
 /**
- * Google AdSense Component
+ * Ad Component for Ezoic + AdSense
+ * 
+ * Placement Strategy (3 ads per page for optimal UX + revenue):
+ * - below-hero: After hero, before main content
+ * - in-content: After calculator grid, natural break point
+ * - below-content: After FAQ/info, before footer
  * 
  * Usage:
- * <AdSense slot="header" format="horizontal" />
- * <AdSense slot="sidebar" format="vertical" />
- * <AdSense slot="in-article" format="fluid" />
+ * <AdSlot position="below-hero" />
+ * <AdSlot position="in-content" />
+ * <AdSlot position="below-content" />
  */
-export default function AdSense({ 
-  slot,
-  format = 'auto',
-  responsive = true,
-  style = {}
+
+export default function AdSlot({ 
+  position = 'below-content',
+  className = ''
 }) {
   
   useEffect(() => {
-    // Push ad to AdSense queue after component mounts
+    // Push ad to queue after component mounts
     try {
       if (typeof window !== 'undefined' && window.adsbygoogle) {
         window.adsbygoogle.push({});
       }
+      // Ezoic also uses adsbygoogle queue
+      if (typeof window !== 'undefined' && window.ezstandalone) {
+        window.ezstandalone.cmd.push(function() {
+          window.ezstandalone.defineAd(position);
+        });
+      }
     } catch (err) {
-      console.error('AdSense error:', err);
+      // Silent fail - ads are non-critical
     }
-  }, []);
+  }, [position]);
 
-  // Default styles based on format
-  const defaultStyles = {
-    display: 'block',
-    textAlign: 'center',
-    minHeight: format === 'vertical' ? '600px' : '90px',
-    ...style
+  // Slot configuration by position
+  const slotConfig = {
+    'below-hero': {
+      minHeight: '90px',
+      format: 'horizontal',
+      label: 'Advertisement'
+    },
+    'in-content': {
+      minHeight: '100px',
+      format: 'horizontal',
+      label: 'Advertisement'
+    },
+    'below-content': {
+      minHeight: '90px',
+      format: 'horizontal',
+      label: 'Advertisement'
+    }
   };
 
+  const config = slotConfig[position] || slotConfig['below-content'];
+
   return (
-    <div className="ad-wrapper">
+    <div className={`ad-container ad-${position} ${className}`}>
+      <div className="ad-label">{config.label}</div>
       <ins
-        className="adsbygoogle"
-        style={defaultStyles}
+        className="adsbygoogle ad-slot"
+        style={{ 
+          display: 'block', 
+          textAlign: 'center',
+          minHeight: config.minHeight
+        }}
         data-ad-client={process.env.NEXT_PUBLIC_ADSENSE_CLIENT || 'ca-pub-XXXXXXXXXXXXXXXX'}
-        data-ad-slot={process.env[`NEXT_PUBLIC_ADSENSE_SLOT_${slot.toUpperCase()}`] || ''}
-        data-ad-format={format}
-        data-full-width-responsive={responsive ? 'true' : 'false'}
+        data-ad-slot={process.env[`NEXT_PUBLIC_ADSENSE_SLOT_${position.toUpperCase().replace('-', '_')}`] || ''}
+        data-ad-format={config.format}
+        data-full-width-responsive="true"
       />
       
       <style jsx>{`
-        .ad-wrapper {
-          margin: 1.5rem auto;
-          min-height: ${format === 'vertical' ? '600px' : '90px'};
-          background: #f0f0f0;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+        .ad-container {
+          margin: 2rem auto;
+          max-width: 800px;
+          width: 100%;
         }
-        
-        /* Hide placeholder in production */
-        .ad-wrapper::before {
+
+        .ad-label {
+          font-size: 0.7rem;
+          color: #9ca3af;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          margin-bottom: 0.5rem;
+          text-align: center;
+        }
+
+        .ad-slot {
+          background: #f9fafb;
+          border-radius: 4px;
+        }
+
+        /* Placeholder for development */
+        .ad-container::after {
           content: '';
+        }
+
+        @media (max-width: 640px) {
+          .ad-container {
+            margin: 1.5rem auto;
+          }
         }
       `}</style>
     </div>
@@ -65,43 +110,19 @@ export default function AdSense({
 }
 
 /**
- * In-Article Ad Component
+ * AdSense/Ezoic Script Loader
+ * Add to _app.js or _document.js
+ * 
+ * For Ezoic: They provide their own script via their dashboard
+ * For AdSense: Use this component
  */
-export function InArticleAd() {
-  return (
-    <ins
-      className="adsbygoogle"
-      style={{ display: 'block', textAlign: 'center' }}
-      data-ad-layout="in-article"
-      data-ad-format="fluid"
-      data-ad-client={process.env.NEXT_PUBLIC_ADSENSE_CLIENT || 'ca-pub-XXXXXXXXXXXXXXXX'}
-      data-ad-slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE || ''}
-    />
-  );
-}
-
-/**
- * Anchor Ad (Mobile sticky bottom)
- * Note: Usually auto-placed by AdSense auto ads
- */
-export function AnchorAd() {
-  return (
-    <ins
-      className="adsbygoogle"
-      style={{ display: 'block' }}
-      data-ad-format="anchor"
-      data-ad-client={process.env.NEXT_PUBLIC_ADSENSE_CLIENT || 'ca-pub-XXXXXXXXXXXXXXXX'}
-      data-ad-slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_ANCHOR || ''}
-    />
-  );
-}
-
-/**
- * AdSense Script Loader
- * Add this to _document.js or _app.js
- */
-export function AdSenseScript() {
-  const clientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || 'ca-pub-XXXXXXXXXXXXXXXX';
+export function AdScript() {
+  const clientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
+  
+  // Only load in production with real client ID
+  if (!clientId || clientId === 'ca-pub-XXXXXXXXXXXXXXXX') {
+    return null;
+  }
   
   return (
     <script
@@ -110,5 +131,24 @@ export function AdSenseScript() {
       crossOrigin="anonymous"
       strategy="lazyOnload"
     />
+  );
+}
+
+/**
+ * Ezoic Placeholder Component
+ * Use this for Ezoic's automated ad placement testing
+ */
+export function EzoicAd({ id }) {
+  return (
+    <div id={id} className="ezoic-ad">
+      {/* Ezoic will inject ads here */}
+      <style jsx>{`
+        .ezoic-ad {
+          min-height: 90px;
+          margin: 1.5rem auto;
+          text-align: center;
+        }
+      `}</style>
+    </div>
   );
 }

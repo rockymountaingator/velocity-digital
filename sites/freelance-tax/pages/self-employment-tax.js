@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Layout from '../components/Layout';
 import Calculator from '../components/Calculator';
+import AdSlot from '../components/AdSense';
 import Link from 'next/link';
 
 export default function SelfEmploymentTaxCalculator() {
@@ -107,20 +108,19 @@ export default function SelfEmploymentTaxCalculator() {
       <div className="result-info">
         <h4>📋 What Is Self-Employment Tax?</h4>
         <p>
-          Self-employment tax consists of Social Security and Medicare taxes for individuals 
-          who work for themselves. It's similar to the FICA tax that employers withhold from 
-          employees' paychecks.
+          Remember how your W-2 paycheck had line items for Social Security and Medicare? 
+          Your employer paid half, you paid half. Now you <em>are</em> the employer—so you pay both sides.
         </p>
         <p>
           The total rate is <strong>15.3%</strong>:
         </p>
         <ul>
-          <li><strong>Social Security:</strong> 12.4% (employer + employee share)</li>
-          <li><strong>Medicare:</strong> 2.9% (employer + employee share)</li>
+          <li><strong>Social Security:</strong> 12.4% (capped at $168,600 in 2024)</li>
+          <li><strong>Medicare:</strong> 2.9% (no cap)</li>
         </ul>
         <p>
-          As a self-employed person, you pay both halves. However, you can deduct 50% of this 
-          tax from your adjusted gross income.
+          But here's the good part: you can deduct half of this tax from your income. 
+          That deduction (${result.deduction.toFixed(0)} in your case) reduces your adjusted gross income.
         </p>
       </div>
     </div>
@@ -148,12 +148,15 @@ export default function SelfEmploymentTaxCalculator() {
 
       <Calculator
         title="Self-Employment Tax Calculator"
-        description="Calculate your total self-employment tax (Social Security + Medicare) based on your net earnings."
+        description="The 15.3% tax no one warned you about. See what you owe for Social Security and Medicare."
         fields={fields}
         calculate={calculate}
         formatResult={formatResult}
         schemaData={schemaData}
       />
+
+      {/* Ad after calculator */}
+      <AdSlot position="below-content" />
 
       <style jsx>{`
         .breadcrumb {

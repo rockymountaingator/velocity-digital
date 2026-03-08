@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Layout from '../components/Layout';
 import Calculator from '../components/Calculator';
+import AdSlot from '../components/AdSense';
 import Link from 'next/link';
 
 export default function EffectiveTaxRateCalculator() {
@@ -233,43 +234,51 @@ export default function EffectiveTaxRateCalculator() {
 
       <Calculator
         title="Effective Tax Rate Calculator"
-        description="Find out what percentage of your income actually goes to taxes. Includes federal, state, and self-employment taxes."
+        description="Find out what you actually pay after deductions. Usually less than you think."
         fields={fields}
         calculate={calculate}
         formatResult={formatResult}
         schemaData={schemaData}
       />
 
+      {/* Ad after calculator, before content */}
+      <AdSlot position="in-content" />
+
       <section className="content-section">
-        <h2>Understanding Effective Tax Rate</h2>
+        <h2>Effective vs. Marginal: What's the Difference?</h2>
         <p>
-          Your <strong>effective tax rate</strong> is the percentage of your total income that goes 
-          to taxes. It's different from your <strong>marginal tax rate</strong>, which is the rate 
-          on your last dollar of income.
+          Your <strong>effective tax rate</strong> is what you <em>actually</em> pay as a percentage of your income. 
+          Your <strong>marginal rate</strong> is what you pay on your <em>last</em> dollar.
         </p>
 
-        <h3>Example</h3>
+        <h3>Why Your Effective Rate Is Always Lower</h3>
         <p>
-          If you earn $80,000 and pay $15,000 in total taxes, your effective tax rate is:
-        </p>
-        <p className="example-calc">
-          $15,000 ÷ $80,000 = <strong>18.75%</strong>
-        </p>
-
-        <h3>Why Your Effective Rate Is Lower Than Your Marginal Rate</h3>
-        <p>
-          The US uses a <strong>progressive tax system</strong>. If you're in the "22% bracket," 
-          you don't pay 22% on all your income. You pay:
+          The US has a <strong>progressive tax system</strong>. If you're in the "22% bracket," 
+          you don't pay 22% on everything—you pay:
         </p>
         <ul>
           <li>10% on your first $11,600</li>
           <li>12% on income from $11,600 to $47,150</li>
-          <li>22% only on income above $47,150</li>
+          <li>22% only on income <em>above</em> $47,150</li>
         </ul>
         <p>
-          Plus, the standard deduction ($14,600 for singles in 2024) reduces your taxable income.
+          Then the standard deduction ($14,600 for singles in 2024) removes a chunk of income before any tax applies.
+        </p>
+
+        <h3>Quick Example</h3>
+        <p>
+          If you earn $80,000 and pay $15,000 in total taxes:
+        </p>
+        <p className="example-calc">
+          $15,000 ÷ $80,000 = <strong>18.75% effective rate</strong>
+        </p>
+        <p>
+          Even though this person might be in the 22% bracket, their effective rate is under 19%.
         </p>
       </section>
+
+      {/* Ad at bottom */}
+      <AdSlot position="below-content" />
 
       <style jsx>{`
         .breadcrumb {

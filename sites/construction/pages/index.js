@@ -1,4 +1,5 @@
 import Layout from '../components/Layout';
+import AdSlot from '../components/AdSense';
 import Link from 'next/link';
 
 export default function Home() {
@@ -32,11 +33,16 @@ export default function Home() {
       canonicalUrl="https://constructioncalculator.net/"
     >
       <div className="home">
+        {/* Hero Section */}
         <section className="hero">
           <h1>Construction Calculator</h1>
           <p>Free tools to estimate materials for your construction projects.</p>
         </section>
 
+        {/* AD SLOT 1: Below hero, before calculators */}
+        <AdSlot position="below-hero" />
+
+        {/* Calculator Grid */}
         <section className="calculators-grid">
           {calculators.map((calc) => (
             <Link href={calc.href} key={calc.href} className="calculator-card">
@@ -48,6 +54,10 @@ export default function Home() {
           ))}
         </section>
 
+        {/* AD SLOT 2: After calculators, natural break */}
+        <AdSlot position="in-content" />
+
+        {/* Info Section */}
         <section className="info-section">
           <h2>Why Use Our Calculators?</h2>
           <div className="features">
@@ -65,6 +75,28 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* FAQ Section */}
+        <section className="faq-section">
+          <h2>Common Questions</h2>
+          <div className="faq-list">
+            <div className="faq-item">
+              <h3>How much concrete do I need for a 10x10 slab?</h3>
+              <p>For a 4-inch thick 10x10 slab, you need about 1.25 cubic yards. Always add 10% extra for waste.</p>
+            </div>
+            <div className="faq-item">
+              <h3>How do I calculate roofing squares?</h3>
+              <p>One square covers 100 square feet. Measure your roof area and divide by 100. Add 10-15% for waste and overlaps.</p>
+            </div>
+            <div className="faq-item">
+              <h3>How much does one gallon of paint cover?</h3>
+              <p>One gallon typically covers 350-400 square feet. Two coats means you'll need double the paint.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* AD SLOT 3: Below content, before footer */}
+        <AdSlot position="below-content" />
       </div>
 
       <style jsx>{`
@@ -156,6 +188,36 @@ export default function Home() {
         }
 
         .feature p {
+          color: #6b7280;
+          font-size: 0.9rem;
+        }
+
+        .faq-section {
+          margin: 2rem 0;
+        }
+
+        .faq-section h2 {
+          margin-bottom: 1.5rem;
+        }
+
+        .faq-list {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .faq-item {
+          background: white;
+          border-radius: 8px;
+          padding: 1.25rem;
+        }
+
+        .faq-item h3 {
+          font-size: 1rem;
+          margin-bottom: 0.5rem;
+        }
+
+        .faq-item p {
           color: #6b7280;
           font-size: 0.9rem;
         }

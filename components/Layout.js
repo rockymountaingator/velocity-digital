@@ -1,5 +1,4 @@
 import Head from 'next/head';
-import AdSense from './AdSense';
 
 export default function Layout({ 
   children, 
@@ -44,11 +43,6 @@ export default function Layout({
             {children}
           </div>
         </main>
-
-        {/* Ad slot - below content */}
-        <div className="ad-container ad-below-content">
-          <AdSense slot="below-content" />
-        </div>
 
         <footer className="site-footer">
           <div className="container">

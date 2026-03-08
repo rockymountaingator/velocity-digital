@@ -1,4 +1,5 @@
 import Layout from '../components/Layout';
+import AdSlot from '../components/AdSense';
 import Link from 'next/link';
 
 export default function Home() {
@@ -32,11 +33,16 @@ export default function Home() {
       canonicalUrl="https://telecomsavingscalc.com/"
     >
       <div className="home">
+        {/* Hero Section */}
         <section className="hero">
           <h1>Telecom Savings Calculator</h1>
           <p>Free calculators to help businesses save money on phone and internet services.</p>
         </section>
 
+        {/* AD SLOT 1: Below hero, before calculators */}
+        <AdSlot position="below-hero" />
+
+        {/* Calculator Grid */}
         <section className="calculators-grid">
           {calculators.map((calc) => (
             <Link href={calc.href} key={calc.href} className="calculator-card">
@@ -48,6 +54,10 @@ export default function Home() {
           ))}
         </section>
 
+        {/* AD SLOT 2: After calculators, natural break */}
+        <AdSlot position="in-content" />
+
+        {/* Info Section */}
         <section className="info-section">
           <h2>Why Compare Telecom Costs?</h2>
           <div className="features">
@@ -65,6 +75,28 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* FAQ Section */}
+        <section className="faq-section">
+          <h2>Common Telecom Questions</h2>
+          <div className="faq-list">
+            <div className="faq-item">
+              <h3>How much can I save switching to VoIP?</h3>
+              <p>Most businesses save 40-60% compared to traditional phone lines. Use our calculator to see your specific savings.</p>
+            </div>
+            <div className="faq-item">
+              <h3>How much bandwidth does my business need?</h3>
+              <p>It depends on your team size and usage. A 10-person office typically needs 50-100 Mbps for smooth operations.</p>
+            </div>
+            <div className="faq-item">
+              <h3>What is UCaaS?</h3>
+              <p>Unified Communications as a Service — phone, video, messaging, and collaboration in one cloud platform.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* AD SLOT 3: Below content, before footer */}
+        <AdSlot position="below-content" />
       </div>
 
       <style jsx>{`
@@ -156,6 +188,36 @@ export default function Home() {
         }
 
         .feature p {
+          color: #6b7280;
+          font-size: 0.9rem;
+        }
+
+        .faq-section {
+          margin: 2rem 0;
+        }
+
+        .faq-section h2 {
+          margin-bottom: 1.5rem;
+        }
+
+        .faq-list {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .faq-item {
+          background: white;
+          border-radius: 8px;
+          padding: 1.25rem;
+        }
+
+        .faq-item h3 {
+          font-size: 1rem;
+          margin-bottom: 0.5rem;
+        }
+
+        .faq-item p {
           color: #6b7280;
           font-size: 0.9rem;
         }

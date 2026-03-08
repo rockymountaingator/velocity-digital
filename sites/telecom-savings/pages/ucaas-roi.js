@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Layout from '../components/Layout';
 import Calculator from '../components/Calculator';
+import AdSlot from '../components/AdSense';
 import Link from 'next/link';
 
 export default function UCaaSROICalculator() {
@@ -194,6 +195,9 @@ export default function UCaaSROICalculator() {
         formatResult={formatResult}
         schemaData={schemaData}
       />
+
+      {/* Ad after calculator */}
+      <AdSlot position="below-content" />
 
       <style jsx>{`
         .breadcrumb {

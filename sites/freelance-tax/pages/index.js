@@ -1,23 +1,24 @@
 import Layout from '../components/Layout';
+import AdSlot from '../components/AdSense';
 import Link from 'next/link';
 
 export default function Home() {
   const calculators = [
     {
       title: 'Quarterly Tax Estimator',
-      description: 'Estimate your quarterly self-employment tax payments to avoid underpayment penalties.',
+      description: 'Know exactly what to pay each quarter. Updated for 2024 tax brackets.',
       href: '/quarterly-tax',
       icon: '📅'
     },
     {
       title: 'Self-Employment Tax Calculator',
-      description: 'Calculate your total self-employment tax (Social Security + Medicare).',
+      description: 'See your Social Security + Medicare tax (the 15.3% you didn\'t sign up for).',
       href: '/self-employment-tax',
       icon: '💼'
     },
     {
       title: 'Effective Tax Rate Calculator',
-      description: 'Find your overall effective tax rate including federal, state, and self-employment taxes.',
+      description: 'Find out what you actually pay after deductions. Usually less than you think.',
       href: '/effective-tax-rate',
       icon: '📊'
     }
@@ -32,11 +33,16 @@ export default function Home() {
       canonicalUrl="https://freelancetaxcalculator.com/"
     >
       <div className="home">
+        {/* Hero Section */}
         <section className="hero">
-          <h1>Freelance Tax Calculator</h1>
-          <p>Free tax calculators for 1099 contractors, freelancers, and self-employed professionals.</p>
+          <h1>Stop Guessing Your Quarterly Taxes</h1>
+          <p>Free calculators that give you the numbers in 30 seconds. No signup. No spreadsheet. Just your answer.</p>
         </section>
 
+        {/* AD SLOT 1: Below hero, before calculators */}
+        <AdSlot position="below-hero" />
+
+        {/* Calculator Grid */}
         <section className="calculators-grid">
           {calculators.map((calc) => (
             <Link href={calc.href} key={calc.href} className="calculator-card">
@@ -48,41 +54,49 @@ export default function Home() {
           ))}
         </section>
 
+        {/* AD SLOT 2: After calculators, natural break */}
+        <AdSlot position="in-content" />
+
+        {/* Info Section */}
         <section className="info-section">
-          <h2>Why Use Our Tax Calculators?</h2>
+          <h2>Built for Freelancers, Not Accountants</h2>
           <div className="features">
             <div className="feature">
-              <h3>🎯 Accurate Estimates</h3>
-              <p>Based on 2024 tax brackets and self-employment tax rates.</p>
+              <h3>🎯 Actually Accurate</h3>
+              <p>Uses 2024 tax brackets and the real IRS formulas. Not a guess.</p>
             </div>
             <div className="feature">
-              <h3>🔒 Private & Secure</h3>
-              <p>All calculations happen in your browser. We never store your data.</p>
+              <h3>🔒 Your Data Stays Yours</h3>
+              <p>All calculations run in your browser. We never see your numbers.</p>
             </div>
             <div className="feature">
-              <h3>💯 Completely Free</h3>
-              <p>No sign-up required. No limits. Use as often as you need.</p>
+              <h3>💯 No Catch</h3>
+              <p>No account. No email capture. No "upgrade to see results." Just free.</p>
             </div>
           </div>
         </section>
 
+        {/* FAQ Section */}
         <section className="faq-section">
-          <h2>Frequently Asked Questions</h2>
+          <h2>Questions People Actually Ask</h2>
           <div className="faq-list">
             <div className="faq-item">
-              <h3>What is self-employment tax?</h3>
-              <p>Self-employment tax is the combination of Social Security (12.4%) and Medicare (2.9%) taxes that self-employed individuals must pay. The total rate is 15.3% on net earnings.</p>
+              <h3>What is self-employment tax and why do I owe it?</h3>
+              <p>It's Social Security + Medicare (15.3%). When you have an employer, they pay half. When you're self-employed, you pay both sides. The good news: you can deduct half of it.</p>
             </div>
             <div className="faq-item">
               <h3>When are quarterly taxes due?</h3>
-              <p>Quarterly estimated tax payments are due: April 15, June 15, September 15, and January 15 of the following year.</p>
+              <p>Four times a year: April 15, June 15, September 15, and January 15. Put them in your calendar now—the IRS doesn't send reminders.</p>
             </div>
             <div className="faq-item">
-              <h3>Do I need to pay quarterly taxes?</h3>
-              <p>If you expect to owe $1,000 or more in taxes for the year, you generally must make quarterly estimated tax payments to avoid penalties.</p>
+              <h3>Do I really have to pay quarterly?</h3>
+              <p>If you expect to owe $1,000+ at tax time, yes. Skip it and you'll pay penalties even if you pay everything by April 15.</p>
             </div>
           </div>
         </section>
+
+        {/* AD SLOT 3: Below content, before footer */}
+        <AdSlot position="below-content" />
       </div>
 
       <style jsx>{`
